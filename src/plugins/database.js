@@ -1,7 +1,9 @@
 import initSqlJs from 'sql.js';
+import sqlJsPackageJson from 'sql.js/package.json' with { type: 'json' };
 
-const sqlPromise = initSqlJs({
-  locateFile: file => `https://sql.js.org/dist/${file}`
+const sqlPromise = await initSqlJs({
+  locateFile: file =>
+    `https://cdnjs.cloudflare.com/ajax/libs/sql.js/${sqlJsPackageJson.version}/${file}`,
 });
 
 const dataPromise = fetch(`${import.meta.env.BASE_URL}tracklist.sqlite`).then(res => res.arrayBuffer());
